@@ -11,7 +11,7 @@ Build every piece by hand (tokenizer, self-attention, transformer blocks, traini
 Work in progress.
 
 - [x] CUDA setup verified (`check_gpu.py` trains a linear model on the GPU)
-- [ ] Spanish corpus and character-level tokenizer
+- [x] Spanish corpus and character-level tokenizer
 - [ ] Bigram baseline
 - [ ] Self-attention and transformer block
 - [ ] Full model and text generation
@@ -28,3 +28,14 @@ uv pip install torch --index-url https://download.pytorch.org/whl/cu128
 uv pip install numpy
 .venv\Scripts\python check_gpu.py
 ```
+## Data
+
+Seven Argentine books in the public domain, from Project Gutenberg (about 2.65M characters, 92 distinct). Run this in PowerShell to download them:
+
+```
+New-Item -ItemType Directory -Force data\raw | Out-Null
+$libros = [ordered]@{ fierro_ida=14765; fierro_vuelta=15066; facundo=33267; ranqueles_1=63600; ranqueles_2=63767; quiroga=13507; juan_moreira=60634 }
+foreach ($n in $libros.Keys) { curl.exe -sSfL "https://www.gutenberg.org/cache/epub/$($libros[$n])/pg$($libros[$n]).txt" -o "data\raw\$n.txt" }
+```
+
+Then `data.py` cleans the text, builds the tokenizer and splits each book 90/10 into train and validation.
